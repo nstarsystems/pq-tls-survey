@@ -7,7 +7,7 @@ authors:
     website: "https://nstarsystems.com"
 license: CC-BY-4.0
 url: "https://nstarsystems.com/research/pq-tls-survey/"
-repository-code: "https://github.com/cbrock84/pq-tls-survey"
+repository-code: "https://github.com/nstarsystems/pq-tls-survey"
 version: "2026-12"
 date-released: "2026-12-21"
 keywords: [post-quantum, TLS, ML-KEM, X25519MLKEM768, cryptography, internet measurement]
