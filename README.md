@@ -14,6 +14,8 @@ Repository: https://github.com/nstarsystems/pq-tls-survey
 
 ## December 2026 release
 
+> **Correction, 22 December 2026.** The first version of this card reported 64.5% (55,557 of 86,130). That count wrongly included 2,119 handshakes whose key exchange group could not be read (`indeterminate`). They are now left out of the denominator: 66.1% of 84,011. The popularity bands moved for the same reason (was 63.0 / 63.9 / 64.6%). Issuer figures and all data rows are unchanged.
+
 What a modern browser gets from the Tranco top 100,000 domains: post-quantum or classical key exchange, TLS version, and the certificate algorithms behind it. One handshake per domain, measured 2026-12-21 02:06 to 02:46 UTC.
 
 - Publisher: NorthStar Systems and Operations, LLC (nstarsystems.com)
@@ -25,15 +27,15 @@ What a modern browser gets from the Tranco top 100,000 domains: post-quantum or 
 
 | Measure | Value |
 |---|---|
-| Domains in sample | 99,998 (2 excluded by policy) |
-| Answered a TLS handshake | 86,130 (86.1%) |
-| Post-quantum key exchange by default (X25519MLKEM768) | 55,557 (64.5% of those that answered) |
+| Domains in sample | 99,998 (2 of the top 100,000 were not measured this month) |
+| Completed a readable TLS handshake | 84,011 (84.0%) |
+| Post-quantum key exchange by default (X25519MLKEM768) | 55,557 (66.1% of readable handshakes) |
 | TLS 1.3 with a classical group | 18,195 |
 | TLS 1.2 only | 10,259 |
-| Group not readable (`indeterminate`) | 2,119 |
+| Group not readable (`indeterminate`, not counted either way) | 2,119 |
 | Leaf certificates with a post-quantum signature | 0 (all RSA or ECDSA) |
 
-Post-quantum share was flat across popularity: 63.0% in the top 1,000, 63.9% in ranks 1,001 to 10,000, 64.6% in ranks 10,001 to 100,000. It tracks hosting more than popularity: 97.6% of sites with Google Trust Services certificates negotiated ML-KEM, against 32 to 36% for Sectigo and GlobalSign.
+Post-quantum share was flat across popularity: 64.5% in the top 1,000, 65.1% in ranks 1,001 to 10,000, 66.3% in ranks 10,001 to 100,000. It tracks hosting more than popularity: 97.6% of sites with Google Trust Services certificates negotiated ML-KEM, against 32 to 36% for Sectigo and GlobalSign.
 
 ## Columns (`data/2026-12/pq-tls-survey-2026-12.csv`)
 
@@ -54,7 +56,7 @@ Post-quantum share was flat across popularity: 63.0% in the top 1,000, 63.9% in 
 
 ## Method
 
-OpenSSL 3.5.10 `s_client` with its default group offer (X25519MLKEM768 first, as in current browsers), SNI set, 8-second timeout, port 443. When the bare domain did not complete a handshake, one try on `www.<domain>`. No HTTP request, no group enumeration, no vulnerability test. Measured from Cloudflare Containers (one vantage point). Domains that belong to NorthStar clients, NorthStar itself, or owners who opted out were removed before measurement.
+OpenSSL 3.5.10 `s_client` with its default group offer (X25519MLKEM768 first, as in current browsers), SNI set, 8-second timeout, port 443. When the bare domain did not complete a handshake, one try on `www.<domain>`. No HTTP request, no group enumeration, no vulnerability test. Measured from Cloudflare Containers (one vantage point). Every domain on the list is measured the same way; only domains whose owners opted out are removed before measurement.
 
 ## Caveats
 
